@@ -6,5 +6,6 @@ coverage
 *.pem
 infra/.terraform/
 infra-lab/.terraform/
+infra-eks/.terraform/
 inventory.ini
 *.tfstate*
