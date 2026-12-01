@@ -143,6 +143,38 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           cache-from: type=gha,scope=${{ matrix.service }}
 
+  update-gitops:
+    needs: [detect, build]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      SERVICE: ${{ needs.detect.outputs.service }}
+      VERSION: ${{ needs.detect.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Ubah tag di values-eks.yaml
+        run: |
+          if [ "$SERVICE" = "web" ]; then
+            yq -i ".web.tag = \"${VERSION}\"" helm/mini/values-eks.yaml
+          else
+            yq -i ".services.${SERVICE}.tag = \"${VERSION}\"" helm/mini/values-eks.yaml
+          fi
+          git diff
+
+      - name: Buat Pull Request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: gitops/${{ env.SERVICE }}-${{ env.VERSION }}
+          title: "gitops: ${{ env.SERVICE }} -> ${{ env.VERSION }}"
+          commit-message: "gitops: ${{ env.SERVICE }} -> ${{ env.VERSION }}"
+          body: "Rilis otomatis. Merge untuk men-deploy ke EKS lewat ArgoCD."
+  
   deploy:
     needs: [detect, build]
     if: startsWith(github.ref, 'refs/tags/')
