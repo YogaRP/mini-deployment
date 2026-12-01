@@ -8,11 +8,11 @@ services:
   products:
     tag: "f0bd407"
     port: 3001
-    replicas: 3
+    replicas: 2
   orders:
     tag: "f0bd407"
     port: 3002
-    replicas: 3
+    replicas: 2
 
 web:
   tag: "e138003"
