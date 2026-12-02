@@ -6,7 +6,7 @@ import { ProxyService } from "./proxy.service";
 import { PrometheusModule } from "@willsoto/nestjs-prometheus";
 
 @Module({
-  imports: [PrometheusModule.register()],
+  imports: [PrometheusModule.register({ path: "/api/metrics" })],
   controllers: [ProductsController, OrdersController, HealthController],
   providers: [ProxyService],
 })
