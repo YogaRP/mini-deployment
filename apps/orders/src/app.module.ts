@@ -5,6 +5,7 @@ import { HealthController } from "./health.controller";
 import { OrdersController } from "./orders.controller";
 import { OrdersService } from "./orders.service";
 import { ProductsClient } from "./products.client";
+import { PrometheusModule } from "@willsoto/nestjs-prometheus";
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { ProductsClient } from "./products.client";
       migrationsRun: false,
     }),
     TypeOrmModule.forFeature([Order]),
+    PrometheusModule.register(),
   ],
   controllers: [OrdersController, HealthController],
   providers: [OrdersService, ProductsClient],
