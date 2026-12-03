@@ -1,5 +1,5 @@
 
-FROM node:22-alpine AS build
+FROM node:25-alpine AS build
 
 RUN apk update && apk upgrade --no-cache
 
@@ -13,7 +13,7 @@ RUN npm run build
 
 
 # Production runtime
-FROM node:22-alpine AS runtime
+FROM node:25-alpine AS runtime
 
 RUN apk update && apk upgrade --no-cache
 
